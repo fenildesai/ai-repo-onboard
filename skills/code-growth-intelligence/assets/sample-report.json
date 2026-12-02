@@ -1,0 +1,24 @@
+{
+  "title": "Juniper Shop",
+  "scope": "Synthetic shop sample. This source review follows a single checkout attempt. Customer traffic and payment failure rates are unknown.",
+  "findings": [
+    {
+      "title": "Give shoppers a way back after a declined payment",
+      "observation": "Checkout sends shoppers to the homepage after a decline. A helper already builds a signed checkout URL.",
+      "evidence": [
+        "app.py:3–5 returns the shopper to the homepage on decline and saves an order on success.",
+        "app.py:7–10 defines the signed URL helper. The fixture does not show a call to it in the decline flow."
+      ],
+      "next_test": "Simulate a confirmed decline. Check whether the signed URL restores the same cart and lets a shopper complete a retry.",
+      "metric": "Share of eligible declined carts that complete an order within 24 hours.",
+      "guardrail": "Watch for duplicate orders and charges. Opening the retry link should never submit a payment.",
+      "unknown": "The effect on purchase completion has not been measured.",
+      "benefit": "More shoppers may complete the original order after a decline if they can resume the same cart."
+    }
+  ],
+  "rejected": [
+    "Add guest checkout. README.md:3 documents guest purchases and app.py:1–5 accepts a missing email."
+  ],
+  "current_state": "Juniper Shop takes one-off payments and supports guest checkout. A signed retry-link helper exists.",
+  "focus": "Focus on payment declines because the shopper is sent to the home page before completing the purchase."
+}

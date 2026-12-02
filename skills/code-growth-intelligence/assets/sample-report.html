@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juniper Shop | Growth Intelligence</title>
+<style>
+:root{color-scheme:light;--ink:#172241;--muted:#52607b;--paper:#f2f5fb;--white:#fff;--line:#dce3f0;--indigo:#4039a4;--violet:#6556eb;--navy:#111a36;--lav:#eceaff;--mint:#dff7ed;--amber:#fff1d4}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--indigo);text-underline-offset:.19em}
+a:focus-visible,summary:focus-visible{outline:3px solid #7365ff;outline-offset:4px;border-radius:5px}
+h1,h2,h3,p{margin:0}
+.wrap{width:min(76rem,calc(100% - 3rem));margin-inline:auto}
+.topbar{background:#0d142a;color:#e6e9fb;border-bottom:1px solid #293352}
+.topbar .wrap{height:3.7rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{display:flex;align-items:center;gap:.65rem;font-size:.88rem;font-weight:720;letter-spacing:.015em}
+.brand-mark{width:.9rem;height:.9rem;background:#aea1ff;border-radius:3px;transform:rotate(45deg)}
+.type{font-size:.78rem;color:#c0c7e0}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 89% 8%,#493887 0%,transparent 48%),linear-gradient(115deg,#111a36,#202349 70%,#29265a);color:white;padding:3rem 0 3.4rem}
+.hero::after{content:"";inset:0;position:absolute;z-index:-1;opacity:.24;background:radial-gradient(circle,#b7a9ff 1px,transparent 1px);background-size:24px 24px;mask-image:linear-gradient(90deg,transparent 55%,#000)}
+.eyebrow{color:#d6cffa;font-size:.8rem;font-weight:750;letter-spacing:.085em;text-transform:uppercase;margin-bottom:.55rem}
+h1{max-width:19ch;font-size:clamp(2.2rem,5.3vw,4.55rem);line-height:1.03;letter-spacing:-.055em;margin-bottom:.9rem}
+.scope{color:#e0e5f9;max-width:66ch;font-size:clamp(.95rem,2vw,1.12rem)}
+.layout{display:grid;grid-template-columns:minmax(14rem,17rem) minmax(0,1fr);gap:1.35rem;align-items:start;padding:1.5rem 0 3rem}
+.rail{position:sticky;top:1rem;background:var(--white);border:1px solid var(--line);border-radius:1rem;padding:1rem;box-shadow:0 9px 30px #1c295a0a}
+.rail h2{font-size:.92rem;margin:.1rem .35rem .65rem}
+.navlist{padding:0;margin:0;list-style:none;display:grid;gap:.2rem}
+.navlist a{display:grid;grid-template-columns:1.7rem minmax(0,1fr);gap:.55rem;align-items:start;text-decoration:none;color:var(--ink);padding:.61rem .48rem;border-radius:.55rem;font-size:.83rem;font-weight:670;line-height:1.4}
+.navlist a:hover{background:var(--lav);color:var(--indigo)}
+.nav-number{display:grid;place-items:center;width:1.6rem;height:1.6rem;background:var(--lav);color:var(--indigo);border-radius:.42rem;font-size:.72rem;font-variant-numeric:tabular-nums}
+.main{min-width:0;display:grid;gap:1rem}
+.context{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem;padding:1rem 1.25rem;background:#e8edf9;border:1px solid var(--line);border-radius:1rem}
+.context h2{font-size:1rem;margin-bottom:.4rem}.context p{font-size:.91rem;color:#354363}
+.card,.rejected{border:1px solid var(--line);background:var(--white);border-radius:1rem;box-shadow:0 8px 24px #1c295a0a;scroll-margin-top:1rem;overflow:hidden}
+.card:target{outline:3px solid #aaa1fe;outline-offset:2px}
+.card:first-of-type{border-top:4px solid var(--violet)}
+.card-header{padding:clamp(1rem,3vw,1.65rem)}
+.meta{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin-bottom:.66rem}
+.rank{font-size:.8rem;color:var(--muted);font-weight:760;font-variant-numeric:tabular-nums}
+.status{font-size:.74rem;font-weight:760;border-radius:100px;background:var(--lav);color:#3d328c;padding:.18rem .57rem}
+.status-pilot,.status-ready{background:var(--mint);color:#0d5744}.status-verify{background:var(--amber);color:#785000}
+.card h2,.rejected h2{font-size:clamp(1.32rem,3vw,1.9rem);line-height:1.16;letter-spacing:-.027em}
+.observation{margin-top:.65rem;color:var(--muted);max-width:74ch}
+.decision{margin-top:1rem;padding:.85rem 1rem;background:#f0eeff;border-left:3px solid var(--violet);border-radius:0 .55rem .55rem 0}
+.decision b{display:block;font-size:.79rem;letter-spacing:.04em;text-transform:uppercase;color:var(--indigo);margin-bottom:.22rem}
+.details{border-top:1px solid var(--line);background:#fafdff}
+.details summary{padding:.8rem clamp(1rem,3vw,1.65rem);font-weight:700;color:var(--indigo);cursor:pointer}
+.details summary:hover{background:#f0eeff}
+.detail-body{padding:0 clamp(1rem,3vw,1.65rem) 1.4rem}
+.detail-body h3{font-size:.95rem;margin:.7rem 0 .25rem}.detail-body p{color:var(--muted)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin:1rem 0 0}
+.fields div{padding:.7rem .8rem;background:#eef3fb;border-radius:.52rem;overflow-wrap:anywhere}
+dt{font-size:.8rem;font-weight:750;color:#2c3c67}dd{margin:.18rem 0 0;color:#354363;font-size:.88rem}
+.evidence{padding-left:1.25rem;margin:.2rem 0 .8rem;font-size:.9rem;overflow-wrap:anywhere}
+.evidence li+li,.rejected li+li{margin-top:.3rem}
+.rejected{padding:1.2rem 1.6rem}.rejected ul{padding-left:1.25rem;margin:.65rem 0 0;color:var(--muted)}
+.empty{padding:1.4rem}.back{display:block;width:max-content;margin:1rem 0 0 auto;font-size:.85rem;font-weight:650}
+@media(max-width:760px){.wrap{width:calc(100% - 1.5rem)}.hero{padding:2rem 0 2.25rem}.layout{grid-template-columns:1fr;gap:.9rem}.rail{position:static}.navlist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.navlist,.fields{grid-template-columns:1fr}.type{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body{background:white}.topbar,.rail,.back{display:none}.hero{padding:1rem 0;background:white;color:var(--ink)}.hero p,.hero .eyebrow{color:var(--ink)}.layout{display:block}.card,.rejected{box-shadow:none;break-inside:avoid;margin-bottom:1rem}.details{display:block}}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar"><div class="wrap"><div class="brand"><span class="brand-mark" aria-hidden="true"></span>Growth Intelligence</div><div class="type">Decision brief</div></div></div>
+  <div class="hero"><div class="wrap"><div class="eyebrow">1 ranked opportunity</div><h1>Juniper Shop</h1><p class="scope">Synthetic shop sample. This source review follows a single checkout attempt. Customer traffic and payment failure rates are unknown.</p></div></div>
+</header>
+<div class="wrap layout">
+  <nav class="rail" aria-label="Report sections"><h2>Ranked opportunities</h2><ol class="navlist"><li><a href="#opportunity-1"><span class="nav-number">01</span>Give shoppers a way back after a declined payment</a></li>
+<li><a href="#ruled-out"><span class="nav-number" aria-hidden="true">×</span>What I ruled out</a></li></ol></nav>
+  <main class="main"><section class="context"><div><h2>What exists today</h2><p>Juniper Shop takes one-off payments and supports guest checkout. A signed retry-link helper exists.</p></div><div><h2>Where to focus and why</h2><p>Focus on payment declines because the shopper is sent to the home page before completing the purchase.</p></div></section><article class="card" id="opportunity-1"><div class="card-header"><div class="meta"><span class="rank">Rank 01</span><span class="status status-verify">Verify first</span></div><h2>Give shoppers a way back after a declined payment</h2><p class="observation">Checkout sends shoppers to the homepage after a decline. A helper already builds a signed checkout URL.</p></div><details class="details" open><summary>Evidence and pilot plan</summary><div class="detail-body"><h3>Source evidence</h3><ul class="evidence"><li>app.py:3–5 returns the shopper to the homepage on decline and saves an order on success.</li><li>app.py:7–10 defines the signed URL helper. The fixture does not show a call to it in the decline flow.</li></ul><h3>Smallest useful test</h3><p>Simulate a confirmed decline. Check whether the signed URL restores the same cart and lets a shopper complete a retry.</p><dl class="fields"><div><dt>Expected benefit</dt><dd>More shoppers may complete the original order after a decline if they can resume the same cart.</dd></div><div><dt>Measure</dt><dd>Share of eligible declined carts that complete an order within 24 hours.</dd></div><div><dt>Watch for</dt><dd>Watch for duplicate orders and charges. Opening the retry link should never submit a payment.</dd></div><div><dt>Still unknown</dt><dd>The effect on purchase completion has not been measured.</dd></div></dl></div></details></article>
+<section id="ruled-out" class="rejected"><h2>What I ruled out</h2><ul><li>Add guest checkout. README.md:3 documents guest purchases and app.py:1–5 accepts a missing email.</li></ul></section><a class="back" href="#top">Back to top ↑</a></main>
+</div>
+</body>
+</html>
