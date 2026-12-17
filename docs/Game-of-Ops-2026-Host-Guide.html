@@ -1,0 +1,837 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Game of Ops — Host Script</title><style>
+:root{color-scheme:dark;--bg:#0b131b;--panel:#15232d;--border:#31434c;--gold:#f3cd86;--text:#f0f2f2;--muted:#b4c2ca;--green:#b2e6c8}*{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text)}button,a,input,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--border);border-radius:8px;padding:.55em .9em;color:var(--text);background:#1e313e}button:hover,a:hover{filter:brightness(1.18)}button.primary{background:var(--gold);color:#151b20;border-color:var(--gold);font-weight:700}button:disabled{opacity:.35;cursor:default}a{color:var(--gold)}header{position:sticky;top:0;z-index:3;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#101d27f5;border-bottom:1px solid var(--border);padding:12px 24px}header strong{font-family:Georgia,serif;letter-spacing:.09em;color:var(--gold);margin-right:auto}header button{font-size:.85rem}aside{position:fixed;top:72px;left:0;bottom:0;width:260px;padding:24px 16px;overflow:auto;border-right:1px solid var(--border)}aside a{display:block;text-decoration:none;color:var(--muted);padding:7px 12px;font-size:13px;border-radius:6px}aside a:hover{background:var(--panel);color:var(--gold)}aside h3{font-size:11px;letter-spacing:.13em;text-transform:uppercase;margin:0 12px 10px;color:var(--gold)}main{margin-left:260px;padding:32px clamp(18px,5vw,65px) 90px;max-width:1280px}h1,h2,h3{line-height:1.3;color:var(--gold)}h1{font:700 clamp(26px,4vw,44px)/1.05 Georgia,serif;letter-spacing:.03em;max-width:800px;margin:0 0 20px}h2{font-size:25px;margin:0 0 18px}h3{font-size:19px;margin:24px 0 14px}p{margin:12px 0}section{scroll-margin-top:95px}.level1>.level2{padding:28px 0;border-bottom:1px solid var(--border)}.level1>.level2:nth-child(2){padding-top:0}.level1>.level2:last-child{border-bottom:0}.level3{margin-top:18px}blockquote{font-size:1.08em;margin:16px 0;padding:13px 20px;border-left:3px solid var(--gold);background:var(--panel);border-radius:0 9px 9px 0;color:var(--text)}blockquote p{margin:8px 0}hr{display:none}p.cue{font-size:.94em;color:#9fd2e7;font-style:italic}p.cue::before{content:"CUE  ";font-size:.7em;font-style:normal;letter-spacing:.12em;font-weight:750}table{width:100%;border-collapse:collapse;font-size:.94em}td,th{padding:10px;border-bottom:1px solid var(--border);text-align:left}th{color:var(--gold);background:var(--panel)}li{margin:4px 0}input[type=checkbox]{accent-color:var(--gold)}.tools{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 12px}.tools button{font-size:12px;padding:5px 9px}.only-spoken main p.cue,.only-spoken main .level2 .tools{display:none}.toast{position:fixed;bottom:24px;right:24px;z-index:50;background:var(--green);color:#12251d;padding:10px 18px;border-radius:8px;display:none}#stage{display:none;position:fixed;inset:0;z-index:10;background:radial-gradient(ellipse at 50% 0,#293d49,#0b131b 72%);overflow:auto;padding:clamp(16px,4vw,60px)}#stage.open{display:flex;flex-direction:column;gap:18px}#stage .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;color:var(--muted);font-size:14px}#stage .stage-title{color:var(--gold);font:600 18px Georgia,serif;letter-spacing:.13em}#stage h2{font-size:clamp(25px,4.2vw,48px);color:var(--text);max-width:1200px;margin:10px auto;text-align:center}#stage .opts{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:min(100%,1100px);margin:auto}#stage .opt{padding:20px;border:1px solid #455d6c;background:#172936;border-radius:12px;font-size:clamp(18px,2.4vw,28px)}#stage .answer{background:#19352d;border:1px solid #426958;color:var(--green);padding:18px;border-radius:10px;font-size:clamp(18px,2.3vw,27px);max-width:1100px;width:100%;margin:0 auto}#stage .bottom{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:auto}#stage .notice{text-align:center;color:var(--muted);font-size:15px}dialog{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:14px;width:min(94vw,650px);padding:24px}dialog::backdrop{background:#000b}dialog label{display:block;font-size:13px;margin-top:10px;color:var(--muted)}dialog input,dialog textarea{display:block;width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:8px}dialog textarea{min-height:60px}dialog .tools{margin-top:15px}@media(max-width:780px){aside{position:static;width:auto;padding:10px;display:flex;overflow-x:auto;border-right:0;gap:10px}aside h3{display:none}aside a{white-space:nowrap;padding:5px 8px}main{margin:0;padding:20px 17px 60px}header{padding:10px 14px}#stage .opts{grid-template-columns:1fr}#stage .opt{padding:14px}td,th{padding:6px}}@media print{header,aside,.tools,#stage,.toast{display:none!important}main{margin:0;padding:0}body{background:white;color:black}h1,h2,h3,blockquote,p.cue{color:black}blockquote{background:#f4f4f4}section{break-inside:auto}}
+</style></head><body><header><strong>GAME OF OPS · 2026</strong><button id="copyAll">Copy full script</button><button id="copyQuestions">Copy quiz</button><button id="spoken">Hide cues</button><button id="openStage" class="primary">Open quiz stage</button></header><aside><h3>Host navigation</h3><a href="#1-run-of-show">1. Run of show</a>
+<a href="#2-before-the-meeting-starts">2. Before the meeting starts</a>
+<a href="#3-welcome--what-to-say">3. Welcome — what to say</a>
+<a href="#4-interactive-quiz--how-well-do-you-know-platform-ops">4. Interactive quiz — How Well Do You Know Platform Ops?</a>
+<a href="#5-introduce-the-cinematic-video">5. Introduce the cinematic video</a>
+<a href="#6-after-the-video--behind-the-story">6. After the video — Behind the Story</a>
+<a href="#7-beyond-the-code--our-published-author">7. Beyond the Code — our published author</a>
+<a href="#8-legends-of-ops--the-awards">8. Legends of Ops — the awards</a>
+<a href="#9-team-reflection--one-word-for-2026">9. Team reflection — one word for 2026</a>
+<a href="#10-2027--the-next-chapter">10. 2027 — The Next Chapter</a>
+<a href="#11-closing--personal-appreciation">11. Closing — personal appreciation</a>
+<a href="#12-quick-reference--one-screen-for-the-presenter">12. Quick reference — one screen for the presenter</a>
+<a href="#verification-notes">Verification notes</a>
+</aside><main><section id="game-of-ops--the-age-of-intelligence" class="level1">
+<h1>GAME OF OPS — THE AGE OF INTELLIGENCE</h1>
+<section id="bamboo-platform-ops--2026-team-celebration" class="level2">
+<h2>Bamboo Platform Ops | 2026 Team Celebration</h2>
+<section id="complete-host-script--fenil" class="level3">
+<h3>Complete host script — Fenil</h3>
+<p><strong>Theme:</strong> Celebrating our people, our engineering
+journey and the way we have transformed through AI.</p>
+<p><strong>How to use:</strong> Everything in blockquotes is suggested
+spoken wording. Text in square brackets is a presenter cue, not
+something to read aloud. Keep this file open on your second screen and
+use it as a guide, not a speech that must be read word for word.</p>
+<hr />
+</section>
+</section>
+<section id="1-run-of-show" class="level2">
+<h2>1. Run of show</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Segment</th>
+<th style="text-align: right;">Approx. time</th>
+<th>What to display</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Welcome</td>
+<td style="text-align: right;">2 min</td>
+<td>Cinematic Game of Ops holding image</td>
+</tr>
+<tr class="even">
+<td>How well do you know Platform Ops?</td>
+<td style="text-align: right;">5–7 min</td>
+<td>Live quiz (Teams Polls or Mentimeter)</td>
+</tr>
+<tr class="odd">
+<td>Opening speech</td>
+<td style="text-align: right;">1–2 min</td>
+<td>Holding image</td>
+</tr>
+<tr class="even">
+<td>Game of Ops premiere</td>
+<td style="text-align: right;">Video duration</td>
+<td>Cinematic video</td>
+</tr>
+<tr class="odd">
+<td>Behind the Story</td>
+<td style="text-align: right;">8–10 min</td>
+<td>Existing year-end dashboard</td>
+</tr>
+<tr class="even">
+<td>Beyond the Code</td>
+<td style="text-align: right;">3–5 min</td>
+<td>Colleague's book / cover</td>
+</tr>
+<tr class="odd">
+<td>Legends of Ops 2026</td>
+<td style="text-align: right;">15–20 min</td>
+<td>Separate awards PowerPoint</td>
+</tr>
+<tr class="even">
+<td>The Next Chapter</td>
+<td style="text-align: right;">2–3 min</td>
+<td>PACE vision</td>
+</tr>
+<tr class="odd">
+<td>Closing</td>
+<td style="text-align: right;">1–2 min</td>
+<td>Team photograph / thank-you screen</td>
+</tr>
+</tbody>
+</table>
+<p>Allow a little flexibility for spontaneous conversation. The meeting
+is a celebration, not a formal performance review.</p>
+<hr />
+</section>
+<section id="2-before-the-meeting-starts" class="level2">
+<h2>2. Before the meeting starts</h2>
+<p>[Display the widescreen Game of Ops holding image: “Today, the
+spotlight is on you.” Play quiet licensed or approved background music,
+if available.]</p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Have the cinematic video open and
+ready to play; confirm sound sharing in Teams.</label></li>
+<li><label><input type="checkbox" />Open the dashboard in another tab
+and check that its links work.</label></li>
+<li><label><input type="checkbox" />Open the awards PowerPoint at the
+title slide.</label></li>
+<li><label><input type="checkbox" />Confirm the published author's name,
+book title, pronunciation and whether she is happy for you to share the
+Amazon link.</label></li>
+<li><label><input type="checkbox" />Prepare the quiz in Teams Polls or
+an approved live quiz tool. Test the joining link, QR code if
+applicable, and first question. Keep Teams chat as
+fallback.</label></li>
+<li><label><input type="checkbox" />Confirm the actual quiz figures:
+annual test executions, number of managed pipelines, number of
+deployments or other scale metrics.</label></li>
+<li><label><input type="checkbox" />Confirm who has more than 20 years
+of IT experience, and the correct answer to any team
+trivia.</label></li>
+<li><label><input type="checkbox" />Give two or three colleagues a quick
+heads-up that you may invite them to speak briefly during the dashboard
+walkthrough.</label></li>
+<li><label><input type="checkbox" />Check the video, audio and
+screen-sharing once.</label></li>
+<li><label><input type="checkbox" />Keep the award winners and their
+personal recognition messages ready.</label></li>
+</ul>
+<hr />
+</section>
+<section id="3-welcome--what-to-say" class="level2">
+<h2>3. Welcome — what to say</h2>
+<p>[When most people have joined, lower the background music and switch
+on your camera.]</p>
+<blockquote>
+<p>Hi everyone! Good morning, and thank you for joining.</p>
+<p>First of all, I have some good news. Today there are no pipeline
+failures to investigate, no Jira tickets to chase, no production
+deployments to prepare for, and hopefully no security vulnerabilities to
+fix.</p>
+<p>At least for the next 45 minutes!</p>
+<p>Today is going to be slightly different. This is not our usual
+delivery review or engineering call. Today is about us — the people
+behind Platform Ops.</p>
+<p>We spend most of the year looking forward to the next release, the
+next challenge or the next delivery. So I thought it would be nice to
+slow down for a few minutes, look back at the year, appreciate each
+other, and have a little fun.</p>
+<p>Before we do that, let's find out how well we actually know our own
+team!</p>
+</blockquote>
+<hr />
+</section>
+<section id="4-interactive-quiz--how-well-do-you-know-platform-ops"
+class="level2">
+<h2>4. Interactive quiz — How Well Do You Know Platform Ops?</h2>
+<section id="set-up-your-live-quiz" class="level3">
+<h3>Set up your live quiz</h3>
+<p><strong>Recommended for today's internal meeting:</strong> Prepare
+six or seven questions in Microsoft Teams Polls, if available in your
+tenant. Alternatively, use <a
+href="https://www.mentimeter.com/">Mentimeter</a> if approved for your
+organisation. Its free plan was advertised as supporting 50 participants
+per month; check remaining allowance and trial your session first. For
+Mentimeter, share the QR code generated by the live session and paste
+its joining link in Teams chat. Do not put unapproved internal metrics
+or colleague information into an external service.</p>
+<p><strong>Fastest fallback:</strong> Open the HTML companion's Quiz
+stage, share only its audience-safe view, and ask everyone to type A, B,
+C or D in Teams chat. You can reveal each answer after voting; no
+external service or QR code is required. The HTML itself does not
+collect votes or create a multiplayer session.</p>
+<ul>
+<li>Prepare one question at a time, with 15–20 seconds to vote.</li>
+<li>Use the author question as a teaser for the later book segment.</li>
+<li>For questions with several correct colleagues, use multiple
+selection or a number-based question.</li>
+<li>Keep personal achievements celebratory; don't score humorous
+questions.</li>
+<li>Verify numbers and replace placeholders before screen-sharing. Skip
+any unconfirmed question.</li>
+<li>For a leaderboard, use an approved quiz platform with scoring
+enabled, or manually recognise the best guesses as the Platform Ops
+Mastermind 2026.</li>
+</ul>
+</section>
+<section id="what-to-say" class="level3">
+<h3>What to say</h3>
+<blockquote>
+<p>Before we look at what we have delivered this year, I thought we
+should find out how well we actually know our own team.</p>
+<p>Some questions are about engineering, some are about our people, and
+some are just for fun.</p>
+<p>Scan the QR code on your screen or use the link in chat. And for
+once, please don't use Copilot to find the answers!</p>
+</blockquote>
+<p>[For Teams Polls instead, say: “The questions will appear in Teams.
+Just select your answer.” For chat, say: “Type A, B, C or D in chat when
+I say go.”]</p>
+</section>
+<section id="round-1--the-people-behind-the-platform" class="level3">
+<h3>Round 1 — The People Behind the Platform</h3>
+<p><strong>Q1. Which of our teammates is a published author with a book
+available on Amazon?</strong></p>
+<ul>
+<li>A. [Team member 1]</li>
+<li>B. [Team member 2]</li>
+<li>C. [Team member 3]</li>
+<li>D. [Team member 4]</li>
+</ul>
+<p><strong>Answer:</strong> [Confirm author and permission to
+share.]</p>
+<blockquote>
+<p>That's right! And later today, we'll hear the story behind her book.
+It's a wonderful achievement, and a reminder that there's so much more
+to our team than engineering.</p>
+</blockquote>
+<p><strong>Q2. How many of our teammates have more than 20 years of IT
+experience?</strong></p>
+<ul>
+<li>A. 1</li>
+<li>B. 2</li>
+<li>C. 3</li>
+<li>D. 4 or more</li>
+</ul>
+<p><strong>Answer:</strong> [Confirm count and recognise the
+colleagues.]</p>
+<blockquote>
+<p>That's a tremendous amount of experience and knowledge within our
+team. I'm sure there are some great stories from those 20 years!</p>
+</blockquote>
+<p><strong>Optional Q3. Who has been part of the Bamboo journey the
+longest?</strong></p>
+<ul>
+<li>A. [Team member 1]</li>
+<li>B. [Team member 2]</li>
+<li>C. [Team member 3]</li>
+<li>D. [Team member 4]</li>
+</ul>
+<p><strong>Answer:</strong> [Confirm name and tenure.]</p>
+<blockquote>
+<p>That's quite a journey. Think about how much technology and the way
+we work have changed along the way.</p>
+</blockquote>
+</section>
+<section id="round-2--guess-the-scale" class="level3">
+<h3>Round 2 — Guess the Scale</h3>
+<blockquote>
+<p>Now let's see how well we know the scale of our own engineering
+platform. We see these activities every day, but the numbers across a
+whole year are quite remarkable.</p>
+</blockquote>
+<p><strong>Q4. Approximately how many automated test executions did we
+complete in 2026?</strong></p>
+<ul>
+<li>A. 320,000</li>
+<li>B. 750,000</li>
+<li>C. 1.32 million</li>
+<li>D. 2.5 million</li>
+</ul>
+<p><strong>Answer:</strong> C is the working estimate; confirm the exact
+figure and whether it refers to executions, test cases or another
+measure.</p>
+<blockquote>
+<p>Just think about that scale. Behind those numbers are nightly builds,
+regression workflows, investigations and the people who keep everything
+running.</p>
+</blockquote>
+<p><strong>Optional Q5. How many Azure DevOps pipelines do we manage
+across Bamboo?</strong></p>
+<ul>
+<li>A. [Plausible count]</li>
+<li>B. [Plausible count]</li>
+<li>C. [Plausible count]</li>
+<li>D. [Plausible count]</li>
+</ul>
+<p><strong>Answer:</strong> [Insert verified inventory count and correct
+option.]</p>
+<blockquote>
+<p>Each of those pipelines represents capabilities that our teams rely
+on — building, testing, deploying and delivering change.</p>
+</blockquote>
+<p><strong>Q6. Approximately how many lines of code are in our
+monorepo?</strong></p>
+<ul>
+<li>A. 100,000</li>
+<li>B. 500,000</li>
+<li>C. 1.5 million</li>
+<li>D. 5 million</li>
+</ul>
+<p><strong>Answer:</strong> C — approximately 1.5 million lines, based
+on prior engineering discussions; confirm it is still current.</p>
+<blockquote>
+<p>That's the engineering landscape we support, modernise and are
+increasingly helping people navigate with AI. It gives you an idea of
+the complexity of our work.</p>
+</blockquote>
+</section>
+<section id="round-3--only-platform-ops-will-understand" class="level3">
+<h3>Round 3 — Only Platform Ops Will Understand</h3>
+<p><strong>Q7. Which Teams message is most likely to ruin your
+evening?</strong></p>
+<ul>
+<li>A. Quick question…</li>
+<li>B. The nightly regression is red.</li>
+<li>C. Can we squeeze in one more deployment?</li>
+<li>D. It was working in Dev!</li>
+</ul>
+<p><strong>Answer:</strong> No wrong answers; let the votes decide.</p>
+<blockquote>
+<p>I think every one of us has experienced at least one of these!</p>
+</blockquote>
+<p><strong>Q8. Which phrase have we probably heard most this
+year?</strong></p>
+<ul>
+<li>A. Can we automate this?</li>
+<li>B. Can we optimise this?</li>
+<li>C. Can we use AI for this?</li>
+<li>D. It was working yesterday!</li>
+</ul>
+<p><strong>Answer:</strong> No wrong answers; let the votes decide.</p>
+<blockquote>
+<p>I'm sure “Can we use AI for this?” is becoming a very familiar
+phrase!</p>
+</blockquote>
+</section>
+<section id="optional-alternatives" class="level3">
+<h3>Optional alternatives</h3>
+<ul>
+<li>Who has a hidden talent or a remarkable achievement outside
+work?</li>
+<li>How many production deployments did we execute this year?</li>
+<li>How many PR builds ran this year?</li>
+<li>How many Azure resources or environments do we manage?</li>
+<li>What is the unofficial superpower of Platform Ops: finding the
+problematic PR, fixing things nobody knew were broken, turning every
+problem into an AI opportunity, or making the impossible happen before
+Wednesday's release?</li>
+</ul>
+<p>Only choose questions for which you know the answer and colleagues
+are comfortable being mentioned.</p>
+</section>
+<section id="transition-from-quiz-to-movie" class="level3">
+<h3>Transition from quiz to movie</h3>
+<blockquote>
+<p>Brilliant! I think we've learned a few things about our own team
+already.</p>
+<p>Those were just a few glimpses of our team and the scale of what we
+do. But behind every number, every deployment and every engineering
+improvement, there is a much bigger story.</p>
+<p>Instead of telling you that story through another PowerPoint
+presentation, we thought we would do something a little different this
+year.</p>
+</blockquote>
+<p>[Return to the Game of Ops title screen and continue with the
+cinematic video introduction.]</p>
+<hr />
+</section>
+</section>
+<section id="5-introduce-the-cinematic-video" class="level2">
+<h2>5. Introduce the cinematic video</h2>
+<p>[Return to the Game of Ops title screen. Slow down your pace
+slightly.]</p>
+<blockquote>
+<p>2026 has been a fantastic journey for Platform Ops.</p>
+<p>We have maintained and strengthened a complex engineering platform,
+delivered on our commitments, supported our development teams and faced
+plenty of challenges along the way.</p>
+<p>But what makes this year particularly special for me is not just what
+we have delivered. It's how we have evolved as a team.</p>
+<p>We have questioned traditional ways of working, tried new ideas,
+embraced AI, and started transforming the way we engineer.</p>
+<p>Of course, not everything went according to plan. Some experiments
+didn't work, and there were plenty of challenges and lessons learned.
+But we continued to move forward together.</p>
+<p>Every single person in this team has played a part in that
+journey.</p>
+<p>So, rather than taking you through another presentation full of
+numbers, I thought we would tell our story a little differently this
+year.</p>
+<p>Every great story has its heroes.</p>
+<p>And in this one, every one of you has a part to play.</p>
+<p>So sit back, relax and enjoy.</p>
+<p>Ladies and gentlemen, welcome to Game of Ops — The Age of
+Intelligence!</p>
+</blockquote>
+<p>[Pause for two seconds. Play the cinematic video, with Teams computer
+audio shared.]</p>
+<hr />
+</section>
+<section id="6-after-the-video--behind-the-story" class="level2">
+<h2>6. After the video — Behind the Story</h2>
+<p>[Allow a few seconds for reactions. Switch back to your camera.]</p>
+<blockquote>
+<p>Well, I hope everyone is happy with their acting debut! Hollywood
+might be calling soon.</p>
+<p>But jokes apart, that was our story.</p>
+<p>When you see everything brought together, it gives you a very
+different perspective on what we've achieved. Day to day we're always
+focused on the next issue or the next delivery, so we don't always stop
+to appreciate how far we've come.</p>
+<p>The video showed what we delivered. What I'd like to do now is take a
+few minutes to talk about how we made it happen — the challenges, the
+decisions, and the people behind the work.</p>
+<p>Let's go behind the story.</p>
+</blockquote>
+<p>[Open the year-end dashboard.]</p>
+<section id="how-to-navigate-the-dashboard" class="level3">
+<h3>How to navigate the dashboard</h3>
+<p>Do not re-read the four headline metrics or every achievement already
+shown in the movie. Use the dashboard as evidence and a visual
+conversation starter.</p>
+<p>For each theme: <strong>Challenge → What we did → Difference it made
+→ Who made it possible.</strong></p>
+<p>Use the four themes in the storytelling order P, C, E, A. This is a
+presentation choice; the actual PACE acronym remains Platform
+Engineering, AI Innovation, Cybersecurity &amp; Compliance, Efficiency
+&amp; Optimisation.</p>
+</section>
+<section id="p--platform-engineering" class="level3">
+<h3>P — Platform Engineering</h3>
+<blockquote>
+<p>Let's start with the foundations of everything we do. Our
+responsibility spans production and non-production infrastructure, Azure
+DevOps, repositories and branches, pipelines, build agents, database
+maintenance, nightly regression and releases.</p>
+<p>This is the work that enables other teams to deliver. And so much of
+it goes on behind the scenes.</p>
+</blockquote>
+<p><strong>Regression — optional opening question to the
+group</strong></p>
+<blockquote>
+<p>To our regression team: what was the most challenging part of keeping
+the nightly regression stable this year? Was there a particular
+investigation or improvement that made a difference?</p>
+</blockquote>
+<p>[Allow one or two contributors to respond. Show the nightly
+regression summary if available. Acknowledge Rajeswari, Sai, Ashish,
+Pavithra, Nitish, Seema and Srini.]</p>
+<blockquote>
+<p>Thank you for the investigations, reruns, identifying problematic
+changes and following up with development teams. That repeated effort is
+what helps build confidence in our platform.</p>
+</blockquote>
+<p><strong>Production deployments</strong></p>
+<blockquote>
+<p>Another great example is our production releases. It's not just about
+deploying change; it's about keeping customer journeys moving while we
+do it.</p>
+</blockquote>
+<p>[If useful, open the relevant release improvement. Thank Suroj
+Pradhan, Shivang, Seema and Srini. Recognise Pruthvi for the hotfix
+pipeline.]</p>
+<p><strong>Infrastructure and DevOps — choose one question</strong></p>
+<blockquote>
+<p>Srini or Shivang, what was the biggest infrastructure challenge we
+faced this year, and what did we learn from it?</p>
+</blockquote>
+<p>OR</p>
+<blockquote>
+<p>Seema, Chandana, Naveen or Vishal, which engineering improvement made
+the biggest difference to our day-to-day work?</p>
+</blockquote>
+<p>[Show the relevant dashboard items: infrastructure, ADO agents,
+pipeline optimisation, ZIP deployment and modernisation. If useful,
+mention that ZIP deployment freed 273 annual testing hours, rather than
+repeating every metric.]</p>
+<blockquote>
+<p>This is a great example of engineering improvements making life
+easier for other teams. Thank you to everyone involved, including our
+testing, business journey and modernisation contributors.</p>
+</blockquote>
+<p>Recognise Sarath and Suyash for the AO Renewal Journey Loop Split and
+Barclays new product; Harish and Suraj for testing. Acknowledge other
+contributors as appropriate.</p>
+</section>
+<section id="c--cybersecurity--compliance" class="level3">
+<h3>C — Cybersecurity &amp; Compliance</h3>
+<blockquote>
+<p>Our second area is something extremely important to Platform Ops —
+protecting what matters.</p>
+<p>A lot of security work is invisible when it goes well, but the value
+of that work is enormous.</p>
+</blockquote>
+<blockquote>
+<p>Shalini, Venkat, or anyone from the security team — what was one of
+the more challenging security improvements we delivered this year?</p>
+</blockquote>
+<p>[Allow them to respond. Open the relevant ReverseC, TLS, TDE, MFA or
+encryption achievement.]</p>
+<blockquote>
+<p>What I really appreciate is that we strengthened the security of our
+platforms while continuing to support ongoing engineering and delivery.
+Addressing all identified ReverseC findings is one example of that
+collective effort.</p>
+<p>Thank you to Shalini, Venkat, Nitish, Pavithra, Aboli, Sanjeev,
+Vishal and everyone who supported this work.</p>
+</blockquote>
+</section>
+<section id="e--efficiency--optimisation" class="level3">
+<h3>E — Efficiency &amp; Optimisation</h3>
+<blockquote>
+<p>The next part of our story is making every resource count. It's not
+always about building something new. Sometimes the greatest impact comes
+from looking at something that already exists and finding a better way
+to do it.</p>
+</blockquote>
+<blockquote>
+<p>Which optimisation surprised us the most this year? Was there an area
+where we didn't initially realise how much value we could unlock?</p>
+</blockquote>
+<p>[Invite someone who worked on the relevant optimisation. Show backup
+lifecycle, Event Hubs, agent scaling, Log Analytics, SQL MI or database
+efficiency as appropriate.]</p>
+<blockquote>
+<p>The backup storage lifecycle work is a great example of how a focused
+improvement can deliver significant value. We have seen that same
+mindset across database optimisation, infrastructure and our engineering
+pipelines.</p>
+<p>Thank you to everyone who has contributed to these improvements. A
+special acknowledgement to Aboli, Sruti, Karthik and Shakti for database
+maintenance and optimisation.</p>
+</blockquote>
+<p>[Use the dashboard figures only as needed. Forecast hosting savings
+and annualised individual benefits are different measures and should not
+be added together.]</p>
+</section>
+<section id="a--ai-innovation-the-climax" class="level3">
+<h3>A — AI Innovation: the climax</h3>
+<p>[Pause briefly before selecting the AI theme.]</p>
+<blockquote>
+<p>And now we come to what I think is the most exciting part of our 2026
+journey.</p>
+<p>We have delivered improvements across all these areas. But AI has
+given us an opportunity to rethink how we approach the work itself.</p>
+<p>For me, the biggest shift has been moving from asking “Where can we
+use AI?” to asking “How can we approach this AI-first?”</p>
+</blockquote>
+<blockquote>
+<p>I'd love to ask everyone one simple question. What's one thing you do
+differently today because of AI?</p>
+</blockquote>
+<p>[Invite two or three short responses. If the team is quiet, ask about
+a specific example: regression investigation, pipeline workflows, code
+review, repository intelligence, release activities or reporting.]</p>
+<blockquote>
+<p>Which AI experiment or capability are we most proud of, and what did
+we learn from building it?</p>
+</blockquote>
+<p>[Show the appropriate dashboard items: AI SDLC, AI-powered code
+review, regression and release agents, eSales/eRate Agent, Green Coding
+Agent, repository intelligence and AI Impact Dashboard. Distinguish work
+delivered from experiments and emerging capabilities.]</p>
+<blockquote>
+<p>What's really encouraging is that AI is no longer just one initiative
+belonging to one or two people. It's becoming part of the way we think,
+collaborate and engineer across the team.</p>
+<p>Thank you to Sarath, Praveen, Leela, Venkat, Sai, Pavithra, Suyash,
+Shakti, Mridul, Sujay and Yeruva for their AI contributions. And thank
+you to everyone who has been willing to explore, learn, experiment and
+share what they've discovered.</p>
+<p>The greatest intelligence in this team has always been human.
+Technology has enabled the transformation, but people have made it
+possible.</p>
+</blockquote>
+<p>[If needed, acknowledge Leela and Shakti for MID and Green Agent.
+Avoid attributing individual AI initiatives to specific people unless
+the mapping confirms it.]</p>
+</section>
+<section id="close-the-dashboard-segment" class="level3">
+<h3>Close the dashboard segment</h3>
+<blockquote>
+<p>Rather than going through every achievement today, I'll leave the
+dashboard available so that everyone can explore the details.</p>
+<p>What matters to me is that behind each of these achievements is a
+group of people who worked together and made something better.</p>
+<p>And that's what we're celebrating today.</p>
+</blockquote>
+<p><strong>Fallback if time is tight:</strong> Ask just one question per
+PACE theme, acknowledge the whole group, and move on. Never turn this
+into another lengthy technical review.</p>
+<hr />
+</section>
+</section>
+<section id="7-beyond-the-code--our-published-author" class="level2">
+<h2>7. Beyond the Code — our published author</h2>
+<p>[Show the book cover, if available and approved, or a simple “Beyond
+the Code” title.]</p>
+<blockquote>
+<p>We've talked a lot about engineering, achievements, technology and
+numbers. But there is so much more to this team than the work we do
+every day.</p>
+<p>As we discovered in our quiz, we have a published author amongst
+us!</p>
+<p>I think that's a fantastic achievement, and I'd love for us to hear
+the story behind it. What inspired the book, how the journey began and
+how it feels to see it available on Amazon.</p>
+<p>[Author's name], over to you!</p>
+</blockquote>
+<p>[Allow the colleague to share for 3–5 minutes. Don't rush her. Invite
+applause.]</p>
+<p>Suggested follow-up questions if she is happy to answer:</p>
+<ul>
+<li>What inspired you to write the book?</li>
+<li>How did you find the time to write alongside your other
+commitments?</li>
+<li>What was the most rewarding part of the journey?</li>
+<li>What advice would you give anyone who's thinking about doing
+something creative outside work?</li>
+</ul>
+<p>Afterwards:</p>
+<blockquote>
+<p>That was wonderful. Thank you for sharing it with us. We're really
+proud of your achievement.</p>
+<p>And I hope it inspires more of us to share the things we're
+passionate about outside engineering. With your permission, we'll share
+the book link in the chat.</p>
+</blockquote>
+<hr />
+</section>
+<section id="8-legends-of-ops--the-awards" class="level2">
+<h2>8. Legends of Ops — the awards</h2>
+<p>[Open the separate awards PowerPoint. Switch to a more playful
+tone.]</p>
+<blockquote>
+<p>Now, we've talked enough about technology, delivery and numbers.
+Let's talk about something far more interesting — the people in this
+team.</p>
+<p>Every great story has its unforgettable characters. And I think
+Platform Ops has quite a few!</p>
+<p>We have detectives who can investigate mysterious regression
+failures. We have people who can turn almost anything into an AI
+experiment. We have silent superstars who quietly deliver amazing things
+without making much noise.</p>
+<p>And we have people who, whenever you approach them with yet another
+challenge, somehow still say yes!</p>
+<p>Today, we wanted to recognise some of those unique qualities.</p>
+<p>These awards are not about performance ratings or the number of Jira
+tickets completed. They're a fun way to celebrate the personalities,
+values and contributions that make this team special.</p>
+<p>So, welcome to the Legends of Ops Awards 2026!</p>
+</blockquote>
+<section id="how-to-run-each-award" class="level3">
+<h3>How to run each award</h3>
+<ol type="1">
+<li>Display its category and explain what it recognises.</li>
+<li>Ask: “Who do you think is going to win this award?” Let people guess
+in chat.</li>
+<li>Pause, then reveal the winner or winners.</li>
+<li>Share one real personal observation or example for each winner.</li>
+<li>Congratulate them and invite a short response.</li>
+</ol>
+</section>
+<section id="the-prompt-father" class="level3">
+<h3>The Prompt Father</h3>
+<blockquote>
+<p>This award is for the person, or people, who have a special talent
+for unlocking possibilities through AI. When others see a problem, they
+see an opportunity to experiment. And when the first prompt doesn't
+work, there is always another one!</p>
+<p>Any guesses who this could be?</p>
+<p>And the award goes to... [confirmed winner or winners]!</p>
+</blockquote>
+</section>
+<section id="sherlock-of-the-night" class="level3">
+<h3>Sherlock of the Night</h3>
+<blockquote>
+<p>While most of us are enjoying our evenings, there are people
+investigating mysterious failures, finding clues and working out what
+went wrong.</p>
+<p>No investigation is too complicated for our very own detectives.</p>
+<p>Any guesses?</p>
+<p>And the award goes to... [confirmed winner or winners]!</p>
+</blockquote>
+</section>
+<section id="the-silent-superstar" class="level3">
+<h3>The Silent Superstar</h3>
+<blockquote>
+<p>Some of the most valuable contributions are the ones that don't
+always get the spotlight. This award recognises people who quietly take
+ownership, support the team and make things happen without seeking
+recognition.</p>
+<p>Today, we're putting the spotlight on them.</p>
+<p>And the award goes to... [confirmed winner or winners]!</p>
+</blockquote>
+</section>
+<section id="the-extra-mile-club" class="level3">
+<h3>The Extra Mile Club</h3>
+<blockquote>
+<p>Every team needs people who are willing to step forward, accept new
+challenges and help others, even when they already have plenty on their
+plate.</p>
+<p>This award celebrates those who consistently go beyond what is
+expected and make the people around them better.</p>
+<p>And the award goes to... [confirmed winner or winners]!</p>
+</blockquote>
+</section>
+<section id="fifth-or-additional-award" class="level3">
+<h3>Fifth or additional award</h3>
+<p>[Use the title and description from your existing awards PowerPoint.
+Do not invent a category or winner.]</p>
+</section>
+<section id="after-the-awards" class="level3">
+<h3>After the awards</h3>
+<blockquote>
+<p>Congratulations to all our winners!</p>
+<p>And one thing I want to make clear: these awards recognise some
+wonderful qualities, but every person in this team has played a part in
+our journey. There are many contributions that could never fit into just
+a few award categories.</p>
+<p>Thank you to all of you.</p>
+</blockquote>
+<hr />
+</section>
+</section>
+<section id="9-team-reflection--one-word-for-2026" class="level2">
+<h2>9. Team reflection — one word for 2026</h2>
+<blockquote>
+<p>Before we look ahead, I'd like everyone to do one last thing.</p>
+<p>If you had to describe our Platform Ops journey in 2026 in just one
+word, what would it be?</p>
+<p>Put it in the Teams chat. It could be transformation, collaboration,
+challenging, growth, exciting — whatever genuinely describes your
+experience.</p>
+</blockquote>
+<p>[Wait 15–20 seconds. Read out a few responses. Keep it light and
+inclusive. If a response raises a concern, acknowledge it rather than
+dismissing it.]</p>
+<blockquote>
+<p>That's brilliant. It's really interesting how each of us experiences
+the same journey differently. And those are the things we can carry into
+the next year.</p>
+</blockquote>
+<hr />
+</section>
+<section id="10-2027--the-next-chapter" class="level2">
+<h2>10. 2027 — The Next Chapter</h2>
+<p>[Show PACE strategy from your dashboard or infographic.]</p>
+<blockquote>
+<p>Looking ahead, I think we have a really exciting journey in front of
+us.</p>
+<p>Our focus will continue to be around our four PACE themes: Platform
+Engineering, AI Innovation, Cybersecurity and Compliance, and Efficiency
+and Optimisation.</p>
+<p>AI-first thinking should be part of how we approach all four themes —
+not just something we do in the AI innovation space.</p>
+<p>But what I really want us to retain is the mindset we have developed
+this year.</p>
+<p>Keep questioning. Keep learning. Keep experimenting. Keep
+sharing.</p>
+<p>Not every idea has to be a big initiative. Sometimes the smallest
+ideas can create the biggest impact.</p>
+<p>Let's continue to start small, think big and move forward
+together.</p>
+</blockquote>
+<hr />
+</section>
+<section id="11-closing--personal-appreciation" class="level2">
+<h2>11. Closing — personal appreciation</h2>
+<p>[Switch to your camera or a team photograph.]</p>
+<blockquote>
+<p>Before we finish, I just want to say a personal thank you to
+everyone.</p>
+<p>Every one of you brings something different to this team — technical
+expertise, creativity, dedication, problem-solving, humour or simply
+being there when someone needs help.</p>
+<p>As an engineering lead, one of the things I value most is seeing
+people grow, take ownership, challenge themselves and support each
+other. And we've seen plenty of that this year.</p>
+<p>There will always be things we can improve. There will always be new
+challenges ahead. But today, I want us to appreciate what we have
+achieved together.</p>
+<p>I'm genuinely proud of this team and grateful for everything you've
+contributed.</p>
+<p>Enjoy the Christmas break, spend some quality time with your
+families, and come back refreshed for the next chapter.</p>
+<p>Thank you, everyone. Have a wonderful Christmas and a very happy New
+Year!</p>
+</blockquote>
+<p>[End on the team collage / Game of Ops title screen. No further
+delivery statistics.]</p>
+<hr />
+</section>
+<section id="12-quick-reference--one-screen-for-the-presenter"
+class="level2">
+<h2>12. Quick reference — one screen for the presenter</h2>
+<p><strong>WELCOME</strong> — Today is about us. No tickets, no
+pipelines, no production issues, at least for 45 minutes.</p>
+<p><strong>QUIZ</strong> — Published author • 20+ years of IT experience
+• Longest Bamboo journey • Test execution scale • Pipelines • Codebase
+scale • Funny Teams message.</p>
+<p><strong>MOVIE</strong> — Every great story has its heroes. Every one
+of you has a part to play.</p>
+<p><strong>DASHBOARD</strong> — The movie showed WHAT. Now discuss HOW.
+Four conversations: Platform, Cybersecurity, Efficiency, AI.</p>
+<p><strong>BOOK STORY</strong> — Beyond the Code. Let our published
+author share her journey.</p>
+<p><strong>AWARDS</strong> — Every great story has its unforgettable
+characters. Let the team guess the winners.</p>
+<p><strong>REFLECTION</strong> — Describe 2026 in one word.</p>
+<p><strong>2027</strong> — AI-powered engineering at PACE. Start small.
+Think big.</p>
+<p><strong>CLOSE</strong> — Thank you for every challenge accepted,
+every idea shared, and every colleague supported.</p>
+<hr />
+</section>
+<section id="verification-notes" class="level2">
+<h2>Verification notes</h2>
+<ul>
+<li>The quiz's approximately 1.32 million automated-test figure is the
+host's recollection and must be confirmed, including the exact metric
+definition.</li>
+<li>Pipeline count and production deployment counts were not provided;
+do not invent them.</li>
+<li>Names and contributions follow the supplied team contribution table;
+confirm spelling and any missing colleagues.</li>
+<li>The author's identity, title and Amazon link, the longest-serving
+colleague, 20+ years of experience answers and award winners have not
+been supplied. Use confirmed details.</li>
+<li>Dashboard figures should be checked against the latest live version.
+AI capacity opportunity is an estimate, not cash savings.</li>
+<li>The proposed durations are a flexible host plan, not a requirement
+to read every spoken line.</li>
+</ul>
+</section>
+</section>
+</main><div id="toast" class="toast" role="status"></div><section id="stage" aria-label="Quiz stage"><div class="bar"><span class="stage-title">GAME OF OPS · LIVE QUIZ</span><span id="progress"></span><button id="exitStage">Close stage</button></div><h2 id="question"></h2><div class="opts" id="opts"></div><div class="answer" id="answer" hidden></div><div class="notice" id="notice">Vote in Teams chat or the poll now.</div><div class="bottom"><button id="prev">Previous</button><button id="edit">Edit question</button><button id="copyQ">Copy question</button><button id="reveal" class="primary">Reveal answer</button><button id="next">Next</button></div></section><dialog id="editor"><form method="dialog"><h2>Edit current question</h2><label>Question<input id="eq" required></label><div id="eopts"></div><label>Answer / explanation<textarea id="ea" required></textarea></label><div class="tools"><button value="cancel">Cancel</button><button id="saveEdit" value="default" class="primary">Save</button></div><p style="font-size:13px">Edits are saved in this browser where local storage is available. To share the revised content, use Copy quiz.</p></form></dialog><script>
+const original=[{"q": "Which of our teammates is a published author with a book available on Amazon?", "options": ["A. [Team member 1]", "B. [Team member 2]", "C. [Team member 3]", "D. [Team member 4]"], "answer": "[Confirm author and permission to share.]"}, {"q": "How many of our teammates have more than 20 years of IT experience?", "options": ["A. 1", "B. 2", "C. 3", "D. 4 or more"], "answer": "[Confirm count and recognise the colleagues.]"}, {"q": "Who has been part of the Bamboo journey the longest?", "options": ["A. [Team member 1]", "B. [Team member 2]", "C. [Team member 3]", "D. [Team member 4]"], "answer": "[Confirm name and tenure.]"}, {"q": "Approximately how many automated test executions did we complete in 2026?", "options": ["A. 320,000", "B. 750,000", "C. 1.32 million", "D. 2.5 million"], "answer": "C is the working estimate; confirm the exact figure and whether it refers to executions, test cases or another measure."}, {"q": "How many Azure DevOps pipelines do we manage across Bamboo?", "options": ["A. [Plausible count]", "B. [Plausible count]", "C. [Plausible count]", "D. [Plausible count]"], "answer": "[Insert verified inventory count and correct option.]"}, {"q": "Approximately how many lines of code are in our monorepo?", "options": ["A. 100,000", "B. 500,000", "C. 1.5 million", "D. 5 million"], "answer": "C — approximately 1.5 million lines, based on prior engineering discussions; confirm it is still current."}, {"q": "Which Teams message is most likely to ruin your evening?", "options": ["A. Quick question…", "B. The nightly regression is red.", "C. Can we squeeze in one more deployment?", "D. It was working in Dev!"], "answer": "No wrong answers; let the votes decide."}, {"q": "Which phrase have we probably heard most this year?", "options": ["A. Can we automate this?", "B. Can we optimise this?", "C. Can we use AI for this?", "D. It was working yesterday!"], "answer": "No wrong answers; let the votes decide."}], scriptText="# GAME OF OPS — THE AGE OF INTELLIGENCE\n## Bamboo Platform Ops | 2026 Team Celebration\n### Complete host script — Fenil\n\n**Theme:** Celebrating our people, our engineering journey and the way we have transformed through AI.\n\n**How to use:** Everything in blockquotes is suggested spoken wording. Text in square brackets is a presenter cue, not something to read aloud. Keep this file open on your second screen and use it as a guide, not a speech that must be read word for word.\n\n---\n\n## 1. Run of show\n\n| Segment | Approx. time | What to display |\n|---|---:|---|\n| Welcome | 2 min | Cinematic Game of Ops holding image |\n| How well do you know Platform Ops? | 5–7 min | Live quiz (Teams Polls or Mentimeter) |\n| Opening speech | 1–2 min | Holding image |\n| Game of Ops premiere | Video duration | Cinematic video |\n| Behind the Story | 8–10 min | Existing year-end dashboard |\n| Beyond the Code | 3–5 min | Colleague's book / cover |\n| Legends of Ops 2026 | 15–20 min | Separate awards PowerPoint |\n| The Next Chapter | 2–3 min | PACE vision |\n| Closing | 1–2 min | Team photograph / thank-you screen |\n\nAllow a little flexibility for spontaneous conversation. The meeting is a celebration, not a formal performance review.\n\n---\n\n## 2. Before the meeting starts\n\n[Display the widescreen Game of Ops holding image: “Today, the spotlight is on you.” Play quiet licensed or approved background music, if available.]\n\n- [ ] Have the cinematic video open and ready to play; confirm sound sharing in Teams.\n- [ ] Open the dashboard in another tab and check that its links work.\n- [ ] Open the awards PowerPoint at the title slide.\n- [ ] Confirm the published author's name, book title, pronunciation and whether she is happy for you to share the Amazon link.\n- [ ] Prepare the quiz in Teams Polls or an approved live quiz tool. Test the joining link, QR code if applicable, and first question. Keep Teams chat as fallback.\n- [ ] Confirm the actual quiz figures: annual test executions, number of managed pipelines, number of deployments or other scale metrics.\n- [ ] Confirm who has more than 20 years of IT experience, and the correct answer to any team trivia.\n- [ ] Give two or three colleagues a quick heads-up that you may invite them to speak briefly during the dashboard walkthrough.\n- [ ] Check the video, audio and screen-sharing once.\n- [ ] Keep the award winners and their personal recognition messages ready.\n\n---\n\n## 3. Welcome — what to say\n\n[When most people have joined, lower the background music and switch on your camera.]\n\n> Hi everyone! Good morning, and thank you for joining.\n>\n> First of all, I have some good news. Today there are no pipeline failures to investigate, no Jira tickets to chase, no production deployments to prepare for, and hopefully no security vulnerabilities to fix.\n>\n> At least for the next 45 minutes!\n>\n> Today is going to be slightly different. This is not our usual delivery review or engineering call. Today is about us — the people behind Platform Ops.\n>\n> We spend most of the year looking forward to the next release, the next challenge or the next delivery. So I thought it would be nice to slow down for a few minutes, look back at the year, appreciate each other, and have a little fun.\n>\n> Before we do that, let's find out how well we actually know our own team!\n\n---\n\n## 4. Interactive quiz — How Well Do You Know Platform Ops?\n\n### Set up your live quiz\n\n**Recommended for today's internal meeting:** Prepare six or seven questions in Microsoft Teams Polls, if available in your tenant. Alternatively, use [Mentimeter](https://www.mentimeter.com/) if approved for your organisation. Its free plan was advertised as supporting 50 participants per month; check remaining allowance and trial your session first. For Mentimeter, share the QR code generated by the live session and paste its joining link in Teams chat. Do not put unapproved internal metrics or colleague information into an external service.\n\n**Fastest fallback:** Open the HTML companion's Quiz stage, share only its audience-safe view, and ask everyone to type A, B, C or D in Teams chat. You can reveal each answer after voting; no external service or QR code is required. The HTML itself does not collect votes or create a multiplayer session.\n\n- Prepare one question at a time, with 15–20 seconds to vote.\n- Use the author question as a teaser for the later book segment.\n- For questions with several correct colleagues, use multiple selection or a number-based question.\n- Keep personal achievements celebratory; don't score humorous questions.\n- Verify numbers and replace placeholders before screen-sharing. Skip any unconfirmed question.\n- For a leaderboard, use an approved quiz platform with scoring enabled, or manually recognise the best guesses as the Platform Ops Mastermind 2026.\n\n### What to say\n\n> Before we look at what we have delivered this year, I thought we should find out how well we actually know our own team.\n>\n> Some questions are about engineering, some are about our people, and some are just for fun.\n>\n> Scan the QR code on your screen or use the link in chat. And for once, please don't use Copilot to find the answers!\n\n[For Teams Polls instead, say: “The questions will appear in Teams. Just select your answer.” For chat, say: “Type A, B, C or D in chat when I say go.”]\n\n### Round 1 — The People Behind the Platform\n\n**Q1. Which of our teammates is a published author with a book available on Amazon?**\n\n- A. [Team member 1]\n- B. [Team member 2]\n- C. [Team member 3]\n- D. [Team member 4]\n\n**Answer:** [Confirm author and permission to share.]\n\n> That's right! And later today, we'll hear the story behind her book. It's a wonderful achievement, and a reminder that there's so much more to our team than engineering.\n\n**Q2. How many of our teammates have more than 20 years of IT experience?**\n\n- A. 1\n- B. 2\n- C. 3\n- D. 4 or more\n\n**Answer:** [Confirm count and recognise the colleagues.]\n\n> That's a tremendous amount of experience and knowledge within our team. I'm sure there are some great stories from those 20 years!\n\n**Optional Q3. Who has been part of the Bamboo journey the longest?**\n\n- A. [Team member 1]\n- B. [Team member 2]\n- C. [Team member 3]\n- D. [Team member 4]\n\n**Answer:** [Confirm name and tenure.]\n\n> That's quite a journey. Think about how much technology and the way we work have changed along the way.\n\n### Round 2 — Guess the Scale\n\n> Now let's see how well we know the scale of our own engineering platform. We see these activities every day, but the numbers across a whole year are quite remarkable.\n\n**Q4. Approximately how many automated test executions did we complete in 2026?**\n\n- A. 320,000\n- B. 750,000\n- C. 1.32 million\n- D. 2.5 million\n\n**Answer:** C is the working estimate; confirm the exact figure and whether it refers to executions, test cases or another measure.\n\n> Just think about that scale. Behind those numbers are nightly builds, regression workflows, investigations and the people who keep everything running.\n\n**Optional Q5. How many Azure DevOps pipelines do we manage across Bamboo?**\n\n- A. [Plausible count]\n- B. [Plausible count]\n- C. [Plausible count]\n- D. [Plausible count]\n\n**Answer:** [Insert verified inventory count and correct option.]\n\n> Each of those pipelines represents capabilities that our teams rely on — building, testing, deploying and delivering change.\n\n**Q6. Approximately how many lines of code are in our monorepo?**\n\n- A. 100,000\n- B. 500,000\n- C. 1.5 million\n- D. 5 million\n\n**Answer:** C — approximately 1.5 million lines, based on prior engineering discussions; confirm it is still current.\n\n> That's the engineering landscape we support, modernise and are increasingly helping people navigate with AI. It gives you an idea of the complexity of our work.\n\n### Round 3 — Only Platform Ops Will Understand\n\n**Q7. Which Teams message is most likely to ruin your evening?**\n\n- A. Quick question…\n- B. The nightly regression is red.\n- C. Can we squeeze in one more deployment?\n- D. It was working in Dev!\n\n**Answer:** No wrong answers; let the votes decide.\n\n> I think every one of us has experienced at least one of these!\n\n**Q8. Which phrase have we probably heard most this year?**\n\n- A. Can we automate this?\n- B. Can we optimise this?\n- C. Can we use AI for this?\n- D. It was working yesterday!\n\n**Answer:** No wrong answers; let the votes decide.\n\n> I'm sure “Can we use AI for this?” is becoming a very familiar phrase!\n\n### Optional alternatives\n\n- Who has a hidden talent or a remarkable achievement outside work?\n- How many production deployments did we execute this year?\n- How many PR builds ran this year?\n- How many Azure resources or environments do we manage?\n- What is the unofficial superpower of Platform Ops: finding the problematic PR, fixing things nobody knew were broken, turning every problem into an AI opportunity, or making the impossible happen before Wednesday's release?\n\nOnly choose questions for which you know the answer and colleagues are comfortable being mentioned.\n\n### Transition from quiz to movie\n\n> Brilliant! I think we've learned a few things about our own team already.\n>\n> Those were just a few glimpses of our team and the scale of what we do. But behind every number, every deployment and every engineering improvement, there is a much bigger story.\n>\n> Instead of telling you that story through another PowerPoint presentation, we thought we would do something a little different this year.\n\n[Return to the Game of Ops title screen and continue with the cinematic video introduction.]\n\n---\n\n## 5. Introduce the cinematic video\n\n[Return to the Game of Ops title screen. Slow down your pace slightly.]\n\n> 2026 has been a fantastic journey for Platform Ops.\n>\n> We have maintained and strengthened a complex engineering platform, delivered on our commitments, supported our development teams and faced plenty of challenges along the way.\n>\n> But what makes this year particularly special for me is not just what we have delivered. It's how we have evolved as a team.\n>\n> We have questioned traditional ways of working, tried new ideas, embraced AI, and started transforming the way we engineer.\n>\n> Of course, not everything went according to plan. Some experiments didn't work, and there were plenty of challenges and lessons learned. But we continued to move forward together.\n>\n> Every single person in this team has played a part in that journey.\n>\n> So, rather than taking you through another presentation full of numbers, I thought we would tell our story a little differently this year.\n>\n> Every great story has its heroes.\n>\n> And in this one, every one of you has a part to play.\n>\n> So sit back, relax and enjoy.\n>\n> Ladies and gentlemen, welcome to Game of Ops — The Age of Intelligence!\n\n[Pause for two seconds. Play the cinematic video, with Teams computer audio shared.]\n\n---\n\n## 6. After the video — Behind the Story\n\n[Allow a few seconds for reactions. Switch back to your camera.]\n\n> Well, I hope everyone is happy with their acting debut! Hollywood might be calling soon.\n>\n> But jokes apart, that was our story.\n>\n> When you see everything brought together, it gives you a very different perspective on what we've achieved. Day to day we're always focused on the next issue or the next delivery, so we don't always stop to appreciate how far we've come.\n>\n> The video showed what we delivered. What I'd like to do now is take a few minutes to talk about how we made it happen — the challenges, the decisions, and the people behind the work.\n>\n> Let's go behind the story.\n\n[Open the year-end dashboard.]\n\n### How to navigate the dashboard\n\nDo not re-read the four headline metrics or every achievement already shown in the movie. Use the dashboard as evidence and a visual conversation starter.\n\nFor each theme: **Challenge → What we did → Difference it made → Who made it possible.**\n\nUse the four themes in the storytelling order P, C, E, A. This is a presentation choice; the actual PACE acronym remains Platform Engineering, AI Innovation, Cybersecurity & Compliance, Efficiency & Optimisation.\n\n### P — Platform Engineering\n\n> Let's start with the foundations of everything we do. Our responsibility spans production and non-production infrastructure, Azure DevOps, repositories and branches, pipelines, build agents, database maintenance, nightly regression and releases.\n>\n> This is the work that enables other teams to deliver. And so much of it goes on behind the scenes.\n\n**Regression — optional opening question to the group**\n\n> To our regression team: what was the most challenging part of keeping the nightly regression stable this year? Was there a particular investigation or improvement that made a difference?\n\n[Allow one or two contributors to respond. Show the nightly regression summary if available. Acknowledge Rajeswari, Sai, Ashish, Pavithra, Nitish, Seema and Srini.]\n\n> Thank you for the investigations, reruns, identifying problematic changes and following up with development teams. That repeated effort is what helps build confidence in our platform.\n\n**Production deployments**\n\n> Another great example is our production releases. It's not just about deploying change; it's about keeping customer journeys moving while we do it.\n\n[If useful, open the relevant release improvement. Thank Suroj Pradhan, Shivang, Seema and Srini. Recognise Pruthvi for the hotfix pipeline.]\n\n**Infrastructure and DevOps — choose one question**\n\n> Srini or Shivang, what was the biggest infrastructure challenge we faced this year, and what did we learn from it?\n\nOR\n\n> Seema, Chandana, Naveen or Vishal, which engineering improvement made the biggest difference to our day-to-day work?\n\n[Show the relevant dashboard items: infrastructure, ADO agents, pipeline optimisation, ZIP deployment and modernisation. If useful, mention that ZIP deployment freed 273 annual testing hours, rather than repeating every metric.]\n\n> This is a great example of engineering improvements making life easier for other teams. Thank you to everyone involved, including our testing, business journey and modernisation contributors.\n\nRecognise Sarath and Suyash for the AO Renewal Journey Loop Split and Barclays new product; Harish and Suraj for testing. Acknowledge other contributors as appropriate.\n\n### C — Cybersecurity & Compliance\n\n> Our second area is something extremely important to Platform Ops — protecting what matters.\n>\n> A lot of security work is invisible when it goes well, but the value of that work is enormous.\n\n> Shalini, Venkat, or anyone from the security team — what was one of the more challenging security improvements we delivered this year?\n\n[Allow them to respond. Open the relevant ReverseC, TLS, TDE, MFA or encryption achievement.]\n\n> What I really appreciate is that we strengthened the security of our platforms while continuing to support ongoing engineering and delivery. Addressing all identified ReverseC findings is one example of that collective effort.\n>\n> Thank you to Shalini, Venkat, Nitish, Pavithra, Aboli, Sanjeev, Vishal and everyone who supported this work.\n\n### E — Efficiency & Optimisation\n\n> The next part of our story is making every resource count. It's not always about building something new. Sometimes the greatest impact comes from looking at something that already exists and finding a better way to do it.\n\n> Which optimisation surprised us the most this year? Was there an area where we didn't initially realise how much value we could unlock?\n\n[Invite someone who worked on the relevant optimisation. Show backup lifecycle, Event Hubs, agent scaling, Log Analytics, SQL MI or database efficiency as appropriate.]\n\n> The backup storage lifecycle work is a great example of how a focused improvement can deliver significant value. We have seen that same mindset across database optimisation, infrastructure and our engineering pipelines.\n>\n> Thank you to everyone who has contributed to these improvements. A special acknowledgement to Aboli, Sruti, Karthik and Shakti for database maintenance and optimisation.\n\n[Use the dashboard figures only as needed. Forecast hosting savings and annualised individual benefits are different measures and should not be added together.]\n\n### A — AI Innovation: the climax\n\n[Pause briefly before selecting the AI theme.]\n\n> And now we come to what I think is the most exciting part of our 2026 journey.\n>\n> We have delivered improvements across all these areas. But AI has given us an opportunity to rethink how we approach the work itself.\n>\n> For me, the biggest shift has been moving from asking “Where can we use AI?” to asking “How can we approach this AI-first?”\n\n> I'd love to ask everyone one simple question. What's one thing you do differently today because of AI?\n\n[Invite two or three short responses. If the team is quiet, ask about a specific example: regression investigation, pipeline workflows, code review, repository intelligence, release activities or reporting.]\n\n> Which AI experiment or capability are we most proud of, and what did we learn from building it?\n\n[Show the appropriate dashboard items: AI SDLC, AI-powered code review, regression and release agents, eSales/eRate Agent, Green Coding Agent, repository intelligence and AI Impact Dashboard. Distinguish work delivered from experiments and emerging capabilities.]\n\n> What's really encouraging is that AI is no longer just one initiative belonging to one or two people. It's becoming part of the way we think, collaborate and engineer across the team.\n>\n> Thank you to Sarath, Praveen, Leela, Venkat, Sai, Pavithra, Suyash, Shakti, Mridul, Sujay and Yeruva for their AI contributions. And thank you to everyone who has been willing to explore, learn, experiment and share what they've discovered.\n>\n> The greatest intelligence in this team has always been human. Technology has enabled the transformation, but people have made it possible.\n\n[If needed, acknowledge Leela and Shakti for MID and Green Agent. Avoid attributing individual AI initiatives to specific people unless the mapping confirms it.]\n\n### Close the dashboard segment\n\n> Rather than going through every achievement today, I'll leave the dashboard available so that everyone can explore the details.\n>\n> What matters to me is that behind each of these achievements is a group of people who worked together and made something better.\n>\n> And that's what we're celebrating today.\n\n**Fallback if time is tight:** Ask just one question per PACE theme, acknowledge the whole group, and move on. Never turn this into another lengthy technical review.\n\n---\n\n## 7. Beyond the Code — our published author\n\n[Show the book cover, if available and approved, or a simple “Beyond the Code” title.]\n\n> We've talked a lot about engineering, achievements, technology and numbers. But there is so much more to this team than the work we do every day.\n>\n> As we discovered in our quiz, we have a published author amongst us!\n>\n> I think that's a fantastic achievement, and I'd love for us to hear the story behind it. What inspired the book, how the journey began and how it feels to see it available on Amazon.\n>\n> [Author's name], over to you!\n\n[Allow the colleague to share for 3–5 minutes. Don't rush her. Invite applause.]\n\nSuggested follow-up questions if she is happy to answer:\n\n- What inspired you to write the book?\n- How did you find the time to write alongside your other commitments?\n- What was the most rewarding part of the journey?\n- What advice would you give anyone who's thinking about doing something creative outside work?\n\nAfterwards:\n\n> That was wonderful. Thank you for sharing it with us. We're really proud of your achievement.\n>\n> And I hope it inspires more of us to share the things we're passionate about outside engineering. With your permission, we'll share the book link in the chat.\n\n---\n\n## 8. Legends of Ops — the awards\n\n[Open the separate awards PowerPoint. Switch to a more playful tone.]\n\n> Now, we've talked enough about technology, delivery and numbers. Let's talk about something far more interesting — the people in this team.\n>\n> Every great story has its unforgettable characters. And I think Platform Ops has quite a few!\n>\n> We have detectives who can investigate mysterious regression failures. We have people who can turn almost anything into an AI experiment. We have silent superstars who quietly deliver amazing things without making much noise.\n>\n> And we have people who, whenever you approach them with yet another challenge, somehow still say yes!\n>\n> Today, we wanted to recognise some of those unique qualities.\n>\n> These awards are not about performance ratings or the number of Jira tickets completed. They're a fun way to celebrate the personalities, values and contributions that make this team special.\n>\n> So, welcome to the Legends of Ops Awards 2026!\n\n### How to run each award\n\n1. Display its category and explain what it recognises.\n2. Ask: “Who do you think is going to win this award?” Let people guess in chat.\n3. Pause, then reveal the winner or winners.\n4. Share one real personal observation or example for each winner.\n5. Congratulate them and invite a short response.\n\n### The Prompt Father\n\n> This award is for the person, or people, who have a special talent for unlocking possibilities through AI. When others see a problem, they see an opportunity to experiment. And when the first prompt doesn't work, there is always another one!\n>\n> Any guesses who this could be?\n>\n> And the award goes to... [confirmed winner or winners]!\n\n### Sherlock of the Night\n\n> While most of us are enjoying our evenings, there are people investigating mysterious failures, finding clues and working out what went wrong.\n>\n> No investigation is too complicated for our very own detectives.\n>\n> Any guesses?\n>\n> And the award goes to... [confirmed winner or winners]!\n\n### The Silent Superstar\n\n> Some of the most valuable contributions are the ones that don't always get the spotlight. This award recognises people who quietly take ownership, support the team and make things happen without seeking recognition.\n>\n> Today, we're putting the spotlight on them.\n>\n> And the award goes to... [confirmed winner or winners]!\n\n### The Extra Mile Club\n\n> Every team needs people who are willing to step forward, accept new challenges and help others, even when they already have plenty on their plate.\n>\n> This award celebrates those who consistently go beyond what is expected and make the people around them better.\n>\n> And the award goes to... [confirmed winner or winners]!\n\n### Fifth or additional award\n\n[Use the title and description from your existing awards PowerPoint. Do not invent a category or winner.]\n\n### After the awards\n\n> Congratulations to all our winners!\n>\n> And one thing I want to make clear: these awards recognise some wonderful qualities, but every person in this team has played a part in our journey. There are many contributions that could never fit into just a few award categories.\n>\n> Thank you to all of you.\n\n---\n\n## 9. Team reflection — one word for 2026\n\n> Before we look ahead, I'd like everyone to do one last thing.\n>\n> If you had to describe our Platform Ops journey in 2026 in just one word, what would it be?\n>\n> Put it in the Teams chat. It could be transformation, collaboration, challenging, growth, exciting — whatever genuinely describes your experience.\n\n[Wait 15–20 seconds. Read out a few responses. Keep it light and inclusive. If a response raises a concern, acknowledge it rather than dismissing it.]\n\n> That's brilliant. It's really interesting how each of us experiences the same journey differently. And those are the things we can carry into the next year.\n\n---\n\n## 10. 2027 — The Next Chapter\n\n[Show PACE strategy from your dashboard or infographic.]\n\n> Looking ahead, I think we have a really exciting journey in front of us.\n>\n> Our focus will continue to be around our four PACE themes: Platform Engineering, AI Innovation, Cybersecurity and Compliance, and Efficiency and Optimisation.\n>\n> AI-first thinking should be part of how we approach all four themes — not just something we do in the AI innovation space.\n>\n> But what I really want us to retain is the mindset we have developed this year.\n>\n> Keep questioning. Keep learning. Keep experimenting. Keep sharing.\n>\n> Not every idea has to be a big initiative. Sometimes the smallest ideas can create the biggest impact.\n>\n> Let's continue to start small, think big and move forward together.\n\n---\n\n## 11. Closing — personal appreciation\n\n[Switch to your camera or a team photograph.]\n\n> Before we finish, I just want to say a personal thank you to everyone.\n>\n> Every one of you brings something different to this team — technical expertise, creativity, dedication, problem-solving, humour or simply being there when someone needs help.\n>\n> As an engineering lead, one of the things I value most is seeing people grow, take ownership, challenge themselves and support each other. And we've seen plenty of that this year.\n>\n> There will always be things we can improve. There will always be new challenges ahead. But today, I want us to appreciate what we have achieved together.\n>\n> I'm genuinely proud of this team and grateful for everything you've contributed.\n>\n> Enjoy the Christmas break, spend some quality time with your families, and come back refreshed for the next chapter.\n>\n> Thank you, everyone. Have a wonderful Christmas and a very happy New Year!\n\n[End on the team collage / Game of Ops title screen. No further delivery statistics.]\n\n---\n\n## 12. Quick reference — one screen for the presenter\n\n**WELCOME** — Today is about us. No tickets, no pipelines, no production issues, at least for 45 minutes.\n\n**QUIZ** — Published author • 20+ years of IT experience • Longest Bamboo journey • Test execution scale • Pipelines • Codebase scale • Funny Teams message.\n\n**MOVIE** — Every great story has its heroes. Every one of you has a part to play.\n\n**DASHBOARD** — The movie showed WHAT. Now discuss HOW. Four conversations: Platform, Cybersecurity, Efficiency, AI.\n\n**BOOK STORY** — Beyond the Code. Let our published author share her journey.\n\n**AWARDS** — Every great story has its unforgettable characters. Let the team guess the winners.\n\n**REFLECTION** — Describe 2026 in one word.\n\n**2027** — AI-powered engineering at PACE. Start small. Think big.\n\n**CLOSE** — Thank you for every challenge accepted, every idea shared, and every colleague supported.\n\n---\n\n## Verification notes\n\n- The quiz's approximately 1.32 million automated-test figure is the host's recollection and must be confirmed, including the exact metric definition.\n- Pipeline count and production deployment counts were not provided; do not invent them.\n- Names and contributions follow the supplied team contribution table; confirm spelling and any missing colleagues.\n- The author's identity, title and Amazon link, the longest-serving colleague, 20+ years of experience answers and award winners have not been supplied. Use confirmed details.\n- Dashboard figures should be checked against the latest live version. AI capacity opportunity is an estimate, not cash savings.\n- The proposed durations are a flexible host plan, not a requirement to read every spoken line.\n";let quiz=original.map(q=>({...q,options:[...q.options]}));try{const v=JSON.parse(localStorage.getItem('game-ops-quiz-2026-v2'));if(Array.isArray(v)&&v.length===8)quiz=v}catch{};let idx=0,shown=false;
+const $=id=>document.getElementById(id);function toast(t){$('toast').textContent=t;$('toast').style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$('toast').style.display='none',2200)}
+async function copy(t){try{await navigator.clipboard.writeText(t)}catch{const x=document.createElement('textarea');x.value=t;document.body.append(x);x.select();const ok=document.execCommand('copy');x.remove();if(!ok){toast('Copy unavailable; select text manually.');return}}toast('Copied')}
+function qtext(q,answer=false){return q.q+'\n'+q.options.join('\n')+(answer?'\nAnswer: '+q.answer:'')}
+$('copyAll').onclick=()=>copy(scriptText);$('copyQuestions').onclick=()=>copy(quiz.map((q,i)=>'Q'+(i+1)+'. '+qtext(q,true)).join('\n\n'));
+$('spoken').onclick=()=>{const on=document.body.classList.toggle('only-spoken');$('spoken').textContent=on?'Show cues':'Hide cues'};
+document.querySelectorAll('main p').forEach(p=>{if(p.innerText.trim().startsWith('[')&&p.innerText.trim().endsWith(']'))p.classList.add('cue')});
+document.querySelectorAll('main .level1 > .level2').forEach(s=>{const h=s.querySelector(':scope > h2');if(!h||!/^\d+\./.test(h.innerText))return;const b=document.createElement('div');b.className='tools';const c=document.createElement('button');c.textContent='Copy section';c.onclick=()=>copy(s.innerText.replace(/Copy section|Copy spoken words/g,''));const w=document.createElement('button');w.textContent='Copy spoken words';w.onclick=()=>copy([...s.querySelectorAll('blockquote')].map(x=>x.innerText).join('\n\n')||'No spoken text in this section');b.append(c,w);h.after(b)});
+document.querySelectorAll('main input[type=checkbox]').forEach(x=>x.disabled=false);
+function render(){const q=quiz[idx];$('question').textContent=q.q;$('opts').replaceChildren(...q.options.map(t=>{let d=document.createElement('div');d.className='opt';d.textContent=t;return d}));$('progress').textContent='Question '+(idx+1)+' / '+quiz.length;$('prev').disabled=idx===0;$('next').disabled=idx===quiz.length-1;$('answer').textContent=q.answer;$('answer').hidden=!shown;$('reveal').textContent=shown?'Hide answer':'Reveal answer';$('notice').textContent=shown?'Discuss the answer with the team.':'Vote in Teams chat or the poll now.'}
+$('openStage').onclick=()=>{$('stage').classList.add('open');render()};$('exitStage').onclick=()=>{$('stage').classList.remove('open')};$('reveal').onclick=()=>{shown=!shown;render()};$('prev').onclick=()=>{idx--;shown=false;render()};$('next').onclick=()=>{idx++;shown=false;render()};$('copyQ').onclick=()=>copy(qtext(quiz[idx]));$('edit').onclick=()=>{const q=quiz[idx];$('eq').value=q.q;$('ea').value=q.answer;$('eopts').replaceChildren(...q.options.map((v,i)=>{const l=document.createElement('label');l.textContent='Option '+String.fromCharCode(65+i);const e=document.createElement('input');e.required=true;e.value=v;l.append(e);return l}));$('editor').showModal()};$('saveEdit').onclick=e=>{e.preventDefault();const vals=[...$('eopts').querySelectorAll('input')].map(x=>x.value.trim());if(!$('eq').value.trim()||!$('ea').value.trim()||vals.some(x=>!x))return;quiz[idx]={q:$('eq').value.trim(),options:vals,answer:$('ea').value.trim()};try{localStorage.setItem('game-ops-quiz-2026-v2',JSON.stringify(quiz))}catch{};$('editor').close();render();toast('Question updated')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('editor').open)$('stage').classList.remove('open')});
+</script></body></html>
